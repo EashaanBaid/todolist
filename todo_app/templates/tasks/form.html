@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="centered-layout">
+    <div class="glass-card">
+        <div style="font-size: 40px; margin-bottom: 10px;">
+            {% if object %}📝{% else %}✨{% endif %}
+        </div>
+
+        <h1>{% if object %}Edit Task{% else %}New Task{% endif %}</h1>
+        <p>
+            {% if object %}
+            Update the details of your task.
+            {% else %}
+            What do you want to get done today?
+            {% endif %}
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div style="text-align: left; margin-bottom: 25px;">
+                {% for field in form %}
+                <div style="margin-bottom: 18px;">
+                    <label
+                        style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; margin-left: 4px;">
+                        {{ field.label }}
+                    </label>
+                    {{ field }}
+                    {% if field.errors %}
+                    <small style="color: #ff3b30; font-size: 12px; margin-left: 4px;">{{ field.errors.0 }}</small>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="btn-primary">
+                {% if object %}Update Task{% else %}Create Task{% endif %}
+            </button>
+        </form>
+
+        <a href="{% url 'list' %}" class="btn-link">Cancel</a>
+    </div>
+</div>
+{% endblock %}

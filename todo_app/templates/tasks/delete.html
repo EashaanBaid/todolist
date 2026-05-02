@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="centered-layout">
+    <div class="glass-card">
+        <div style="font-size: 50px; margin-bottom: 20px;">🗑️</div>
+
+        <h1>Delete Task?</h1>
+        <p>Are you sure you want to delete "<strong>{{ task.title }}</strong>"? This action cannot be undone.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" class="btn-primary" style="background-color: #ff3b30; border: none; cursor: pointer;">
+                Delete Task
+            </button>
+        </form>
+
+        <div style="margin-top: 20px;">
+            <a href="{% url 'list' %}" class="btn-link">Cancel</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

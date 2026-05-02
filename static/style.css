@@ -1,0 +1,263 @@
+:root {
+    --apple-blue: #007aff;
+    --apple-gray: #f2f2f7;
+    --sidebar-bg: rgba(255, 255, 255, 0.7);
+    /* Translucent sidebar */
+    --text-primary: #1c1c1e;
+    --text-secondary: #8e8e93;
+    --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    --radius-lg: 14px;
+    --radius-sm: 10px;
+}
+
+/* Layout */
+.app-container {
+    display: flex;
+    height: 100vh;
+    background: var(--apple-gray);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+    color: var(--text-primary);
+}
+
+/* --- SIDEBAR (Refined Apple Look) --- */
+.sidebar {
+    width: 250px;
+    background: var(--sidebar-bg);
+    backdrop-filter: blur(25px);
+    /* The "Glass" effect */
+    -webkit-backdrop-filter: blur(25px);
+    padding: 30px 20px;
+    border-right: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.sidebar h2 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 20px 10px;
+}
+
+.menu-item {
+    padding: 10px 15px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 4px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: all 0.2s;
+    color: #3a3a3c;
+}
+
+.menu-item:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.menu-item.active {
+    background: rgba(0, 122, 255, 0.1);
+    color: var(--apple-blue);
+    font-weight: 600;
+}
+
+/* --- MAIN PANEL --- */
+.main {
+    flex: 1;
+    padding: 50px 60px;
+    overflow-y: auto;
+}
+
+.header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 5px;
+}
+
+.header p {
+    color: var(--text-secondary);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* --- TASK FORM (Pill Style) --- */
+.task-form {
+    display: flex;
+    gap: 12px;
+    margin: 30px 0;
+}
+
+.task-form input {
+    flex: 1;
+    padding: 14px 20px;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: white;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.task-form input:focus {
+    outline: none;
+    border-color: var(--apple-blue);
+    box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.1);
+}
+
+.task-form button {
+    padding: 0 25px;
+    border-radius: 25px;
+    /* Pill shape */
+    border: none;
+    background: var(--apple-blue);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.task-form button:hover {
+    transform: scale(1.02);
+    opacity: 0.9;
+}
+
+/* --- TASK CARDS --- */
+.task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.puyt {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.task:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.circle {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid #c7c7cc;
+    margin-right: 15px;
+    display: inline-block;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.circle:hover {
+    border-color: var(--apple-blue);
+    background: rgba(0, 122, 255, 0.05);
+}
+
+.task.done .circle {
+    background: var(--apple-blue);
+    border-color: var(--apple-blue);
+    position: relative;
+}
+
+/* Checkmark effect for done circle */
+.task.done .circle::after {
+    content: "✓";
+    color: white;
+    font-size: 12px;
+    position: absolute;
+    left: 5px;
+    top: 1px;
+}
+
+.task-content span {
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.task.done span {
+    text-decoration: line-through;
+    color: var(--text-secondary);
+}
+
+/* Delete Icon */
+.delete {
+    font-size: 18px;
+    color: #c7c7cc;
+    text-decoration: none;
+    padding: 5px;
+}
+
+.delete:hover {
+    color: #ff3b30;
+    /* Apple Red */
+}
+
+/* --- OVERRIDES FOR LOGIN/DELETE PAGES --- */
+.centered-layout {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: var(--apple-gray);
+}
+
+.glass-card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+}
+
+.task-form input {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    width: 100%;
+}
+
+#id_title {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    width: 100%;
+}
+
+/* Links reset */
+.link {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* User section */
+.user-box {
+    margin-top: auto;
+    padding-top: 20px;
+    font-size: 13px;
+    color: #666;
+}
+
+.logout-btn {
+    margin-top: 10px;
+    background: none;
+    border: none;
+    color: #007aff;
+    cursor: pointer;
+}
+
+/* Fix Django input rendering */
+#id_title {
+    flex: 1;
+    padding: 14px 20px;
+    border-radius: 14px;
+    border: 1px solid #ddd;
+    font-size: 16px;
+}

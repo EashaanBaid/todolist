@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div
+    style="display:flex; justify-content:center; align-items:center; height:100vh; background:#f4f1ea; font-family: Georgia, 'Times New Roman', serif;">
+
+    <div
+        style="width:350px; background:#ffffff; padding:30px; border:1px solid #ccc; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+
+
+
+        <h1 style="text-align:center; margin-bottom:5px; font-weight:normal;">Sign In</h1>
+        <p style="text-align:center; color:#555; font-size:14px; margin-bottom:25px;">
+            Enter your Credentials.
+        </p>
+
+        <form method="POST" class="fm">
+            {% csrf_token %}
+
+            <div style="width:100%;">
+                {% for field in form %}
+                <div style="margin-bottom:18px;">
+                    <label style="display:block; font-size:13px; color:#333; margin-bottom:5px;">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field|safe }}
+                </div>
+                {% endfor %}
+            </div>
+
+            <button type="submit"
+                style="width:100%; padding:10px; background:#2c2c2c; color:white; border:none; cursor:pointer; font-size:14px;">
+                Continue
+            </button>
+        </form>
+
+        <div style="margin-top:25px; border-top:1px solid #ddd; padding-top:15px; text-align:center;">
+            <a href="{% url 'register' %}" style="color:#2c2c2c; text-decoration:none; font-size:14px;">
+                Don't have an account? Create one
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
